@@ -116,7 +116,7 @@ class _PostListPageState extends State<PostListPage> {
                 return PostCard(
                   post: post, 
                   onTap: (){
-                    context.push('post/${post.id}');
+                    context.push('/post/${post.id}');
                   }, 
                   onDelete: (){
                     context.read<PostBloc>().add(DeletePostEvent(post.id));
@@ -128,10 +128,16 @@ class _PostListPageState extends State<PostListPage> {
           return const SizedBox.shrink();
         }
       ),
+      floatingActionButton: FloatingActionButton.extended(
+        onPressed: (){
+          context.push('/post/create');
+        }, 
+        icon: const Icon(Icons.add),
+        label: const Text('New Post')
+      ),
     );
   }
 }
-
 Widget _buildInfoRow(
   BuildContext context, {
     required IconData icon,
